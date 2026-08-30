@@ -54,20 +54,20 @@ flowchart TD
     P2 -.-> CatalogAPI
     P3 -.-> CatalogAPI
 
-    Human -->|POST /checkout (buyer_type: human)| SharedCheckout
-    Agent -->|POST /agent/purchase| DecisionEngine
-    DecisionEngine -->|Check Policy & Bounds| MandateEngine
-    MandateEngine -->|Approved| SharedCheckout
-    MandateEngine -.->|Rejected / Blocked| AuditLog
+    Human -->|"POST /checkout, buyer_type: human"| SharedCheckout
+    Agent -->|"POST /agent/purchase"| DecisionEngine
+    DecisionEngine -->|"Check Policy & Bounds"| MandateEngine
+    MandateEngine -->|"Approved"| SharedCheckout
+    MandateEngine -.->|"Rejected / Blocked"| AuditLog
 
-    SharedCheckout -->|Log Attempt & Approval| AuditLog
-    SharedCheckout -->|Create Order & Payment Link| RazorpayAPI
-    RazorpayAPI -->|Return Payment Link| SharedCheckout
-    SharedCheckout -->|Deliver Payment Link| Human
-    SharedCheckout -->|Deliver Payment Link| Agent
+    SharedCheckout -->|"Log Attempt & Approval"| AuditLog
+    SharedCheckout -->|"Create Order & Payment Link"| RazorpayAPI
+    RazorpayAPI -->|"Return Payment Link"| SharedCheckout
+    SharedCheckout -->|"Deliver Payment Link"| Human
+    SharedCheckout -->|"Deliver Payment Link"| Agent
 
-    RazorpayWebhook -->|payment.captured / failed| SharedCheckout
-    RazorpayWebhook -->|Update Transaction & Log Settlement| AuditLog
+    RazorpayWebhook -->|"payment.captured / failed"| SharedCheckout
+    RazorpayWebhook -->|"Update Transaction & Log Settlement"| AuditLog
 ```
 
 ---
