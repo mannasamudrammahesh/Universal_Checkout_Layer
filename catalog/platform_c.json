@@ -1,0 +1,95 @@
+{
+  "platform_id": "platform_c",
+  "name": "GadgetHub",
+  "category": "electronics",
+  "products": [
+    {
+      "id": "prod_c_001",
+      "platform_id": "platform_c",
+      "name": "15W Fast Qi Wireless Charger Stand",
+      "description": "Fast dual-coil wireless charging stand with LED indicator & overheat protection",
+      "category": "electronics",
+      "price": 89900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["charger", "wireless", "fast-charging", "phone", "accessories"]
+    },
+    {
+      "id": "prod_c_002",
+      "platform_id": "platform_c",
+      "name": "Ergonomic Wireless Mouse",
+      "description": "Precision optical sensor with silent clicks and dual Bluetooth + 2.4G",
+      "category": "electronics",
+      "price": 129900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["mouse", "wireless", "ergonomic", "office", "peripherals"]
+    },
+    {
+      "id": "prod_c_003",
+      "platform_id": "platform_c",
+      "name": "USB-C 7-in-1 Aluminium Hub",
+      "description": "4K HDMI, 100W Power Delivery, SD/TF card reader, 3x USB 3.0",
+      "category": "electronics",
+      "price": 249900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["hub", "usb-c", "dongle", "accessories", "laptop"]
+    },
+    {
+      "id": "prod_c_004",
+      "platform_id": "platform_c",
+      "name": "RGB Mechanical Gaming Keyboard",
+      "description": "Hot-swappable mechanical switches with per-key RGB backlighting",
+      "category": "electronics",
+      "price": 499900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["keyboard", "mechanical", "gaming", "rgb", "peripherals"]
+    },
+    {
+      "id": "prod_c_005",
+      "platform_id": "platform_c",
+      "name": "ANC Wireless Over-Ear Headphones",
+      "description": "Hybrid Active Noise Cancelling with 35-hour battery and spatial audio",
+      "category": "electronics",
+      "price": 799900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["audio", "wireless", "anc", "headphones", "bluetooth"]
+    },
+    {
+      "id": "prod_c_006",
+      "platform_id": "platform_c",
+      "name": "4K Webcam with Autofocus",
+      "description": "Crystal clear 4K video calling with AI-powered autofocus and noise reduction",
+      "category": "electronics",
+      "price": 349900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["webcam", "4k", "video", "streaming", "work-from-home"]
+    },
+    {
+      "id": "prod_c_007",
+      "platform_id": "platform_c",
+      "name": "Portable SSD 1TB USB 3.2",
+      "description": "Ultra-fast portable storage with 1050MB/s read speed and hardware encryption",
+      "category": "electronics",
+      "price": 899900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["storage", "ssd", "portable", "backup", "usb"]
+    },
+    {
+      "id": "prod_c_008",
+      "platform_id": "platform_c",
+      "name": "Smart LED Desk Lamp",
+      "description": "Adjustable color temperature, touch control, USB charging port, eye-care technology",
+      "category": "electronics",
+      "price": 199900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["lamp", "led", "smart", "desk", "lighting"]
+    }
+  ]
+}

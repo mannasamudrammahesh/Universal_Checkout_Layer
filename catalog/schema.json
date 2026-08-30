@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Universal Checkout Layer — Platform Catalog Schema",
+  "description": "JSON schema that any merchant platform must conform to when exposing their product catalog to the Universal Checkout Layer. Platform-agnostic by design.",
+  "type": "object",
+  "required": ["platform_id", "products"],
+  "properties": {
+    "platform_id": {
+      "type": "string",
+      "description": "Unique identifier for this merchant platform (e.g. 'platform_b', 'amazon_in')",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "products": {
+      "type": "array",
+      "description": "List of products exposed by this platform",
+      "items": {
+        "type": "object",
+        "required": ["id", "platform_id", "name", "description", "category", "price", "currency", "in_stock", "tags"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique product identifier within this platform"
+          },
+          "platform_id": {
+            "type": "string",
+            "description": "Must match the parent platform_id"
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable product name",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "description": "Short product description"
+          },
+          "category": {
+            "type": "string",
+            "description": "Product category — used for mandate category_restriction matching",
+            "examples": ["electronics", "groceries", "books", "fashion", "home"]
+          },
+          "price": {
+            "type": "number",
+            "description": "Price in the smallest currency unit (paise for INR). Must be a positive integer.",
+            "minimum": 1,
+            "examples": [89900]
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 currency code",
+            "enum": ["INR"]
+          },
+          "in_stock": {
+            "type": "boolean",
+            "description": "Whether the product is currently available for purchase"
+          },
+          "tags": {
+            "type": "array",
+            "description": "Searchable labels for the product",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

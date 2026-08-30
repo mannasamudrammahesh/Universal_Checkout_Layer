@@ -1,0 +1,62 @@
+{
+  "platform_id": "platform_d",
+  "name": "MediCare Plus",
+  "category": "healthcare",
+  "products": [
+    {
+      "id": "prod_d_001",
+      "platform_id": "platform_d",
+      "name": "Blood Pressure Monitor (Digital)",
+      "description": "FDA approved automatic BP monitor with irregular heartbeat detection",
+      "category": "healthcare",
+      "price": 249900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["medical", "monitor", "bp", "health", "diagnostic"]
+    },
+    {
+      "id": "prod_d_002",
+      "platform_id": "platform_d",
+      "name": "First Aid Kit - Premium",
+      "description": "100-piece comprehensive emergency medical kit for home and travel",
+      "category": "healthcare",
+      "price": 149900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["first-aid", "emergency", "medical", "safety", "kit"]
+    },
+    {
+      "id": "prod_d_003",
+      "platform_id": "platform_d",
+      "name": "Vitamin D3 Supplement (60 tablets)",
+      "description": "High potency 2000 IU cholecalciferol for bone and immune health",
+      "category": "healthcare",
+      "price": 39900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["supplement", "vitamin", "health", "wellness", "immunity"]
+    },
+    {
+      "id": "prod_d_004",
+      "platform_id": "platform_d",
+      "name": "Digital Thermometer (Infrared)",
+      "description": "Non-contact forehead thermometer with fever alarm and memory",
+      "category": "healthcare",
+      "price": 179900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["thermometer", "medical", "infrared", "fever", "diagnostic"]
+    },
+    {
+      "id": "prod_d_005",
+      "platform_id": "platform_d",
+      "name": "Pulse Oximeter",
+      "description": "Fingertip oxygen saturation monitor with heart rate display",
+      "category": "healthcare",
+      "price": 129900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["oximeter", "oxygen", "medical", "monitor", "health"]
+    }
+  ]
+}

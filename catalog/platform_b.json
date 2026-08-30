@@ -1,0 +1,95 @@
+{
+  "platform_id": "platform_b",
+  "name": "FreshCart",
+  "category": "groceries",
+  "products": [
+    {
+      "id": "prod_b_001",
+      "platform_id": "platform_b",
+      "name": "Fresh Milk & Artisan Bread Combo",
+      "description": "Farm fresh whole milk (1L) paired with whole-wheat artisan loaf",
+      "category": "groceries",
+      "price": 22000,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["milk", "bread", "dairy", "breakfast", "fresh"]
+    },
+    {
+      "id": "prod_b_002",
+      "platform_id": "platform_b",
+      "name": "Free-Range Organic Eggs (Pack of 12)",
+      "description": "Pasture-raised grade A brown organic farm eggs",
+      "category": "groceries",
+      "price": 18000,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["eggs", "organic", "protein", "breakfast", "dairy"]
+    },
+    {
+      "id": "prod_b_003",
+      "platform_id": "platform_b",
+      "name": "Cold-Pressed Coconut Oil (1L)",
+      "description": "100% pure virgin coconut oil, zero preservatives, wood cold-pressed",
+      "category": "groceries",
+      "price": 45000,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["oil", "coconut", "organic", "cooking"]
+    },
+    {
+      "id": "prod_b_004",
+      "platform_id": "platform_b",
+      "name": "Mixed Premium Nuts & Berries (500g)",
+      "description": "Handpicked almonds, cashews, cranberries, walnuts and pistachios",
+      "category": "groceries",
+      "price": 79900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["nuts", "dry-fruits", "healthy", "snacks", "berries"]
+    },
+    {
+      "id": "prod_b_005",
+      "platform_id": "platform_b",
+      "name": "Organic Basmati Rice (5kg)",
+      "description": "Royal long-grain aged basmati rice, naturally aromatic & organic",
+      "category": "groceries",
+      "price": 89900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["rice", "organic", "staples", "grains"]
+    },
+    {
+      "id": "prod_b_006",
+      "platform_id": "platform_b",
+      "name": "Fresh Seasonal Fruits Basket (2kg)",
+      "description": "Handpicked apples, oranges, bananas, and seasonal berries",
+      "category": "groceries",
+      "price": 39900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["fruits", "fresh", "organic", "healthy", "seasonal"]
+    },
+    {
+      "id": "prod_b_007",
+      "platform_id": "platform_b",
+      "name": "Premium Honey (500g)",
+      "description": "Raw unprocessed wildflower honey, pure and natural sweetness",
+      "category": "groceries",
+      "price": 54900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["honey", "organic", "sweetener", "natural", "healthy"]
+    },
+    {
+      "id": "prod_b_008",
+      "platform_id": "platform_b",
+      "name": "Whole Wheat Flour (10kg)",
+      "description": "Stone-ground chakki atta, 100% whole wheat with natural fiber",
+      "category": "groceries",
+      "price": 49900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["flour", "wheat", "staples", "baking", "healthy"]
+    }
+  ]
+}

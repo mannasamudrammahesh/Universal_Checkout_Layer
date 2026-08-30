@@ -1,0 +1,28 @@
+{
+  "name": "universal-checkout-layer",
+  "version": "1.0.0",
+  "description": "Platform-agnostic checkout layer for human and AI agent buyers — Razorpay AI Buildathon",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node src/db/seed.js",
+    "test:flow": "node test/run_test_flow.js"
+  },
+  "keywords": [
+    "razorpay",
+    "checkout",
+    "ai-agent",
+    "mandate",
+    "hackathon"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "node-sqlite3-wasm": "^0.8.60",
+    "razorpay": "^2.9.8",
+    "uuid": "^14.0.2"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "platform_id": "platform_g",
+  "name": "PetCare Haven",
+  "category": "pets",
+  "products": [
+    {
+      "id": "prod_g_001",
+      "platform_id": "platform_g",
+      "name": "Premium Dog Food (10kg)",
+      "description": "Natural chicken and rice formula for adult dogs - no artificial flavors",
+      "category": "pets",
+      "price": 189900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["dog", "food", "pet", "nutrition", "organic"]
+    },
+    {
+      "id": "prod_g_002",
+      "platform_id": "platform_g",
+      "name": "Cat Scratching Post Tower",
+      "description": "Multi-level cat tree with sisal posts and cozy lounging platforms",
+      "category": "pets",
+      "price": 349900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["cat", "scratching", "tower", "pet", "furniture"]
+    },
+    {
+      "id": "prod_g_003",
+      "platform_id": "platform_g",
+      "name": "Automatic Pet Water Fountain",
+      "description": "2L circulating water fountain with filter for cats and small dogs",
+      "category": "pets",
+      "price": 129900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["fountain", "water", "pet", "automatic", "hydration"]
+    },
+    {
+      "id": "prod_g_004",
+      "platform_id": "platform_g",
+      "name": "Dog Leash and Collar Set",
+      "description": "Durable nylon leash with reflective stitching and padded collar",
+      "category": "pets",
+      "price": 59900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["leash", "collar", "dog", "pet", "walking"]
+    },
+    {
+      "id": "prod_g_005",
+      "platform_id": "platform_g",
+      "name": "Pet Grooming Kit",
+      "description": "Complete grooming set with brushes, nail clippers, and scissors",
+      "category": "pets",
+      "price": 89900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["grooming", "kit", "pet", "care", "hygiene"]
+    }
+  ]
+}

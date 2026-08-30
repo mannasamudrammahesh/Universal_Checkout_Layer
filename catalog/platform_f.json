@@ -1,0 +1,62 @@
+{
+  "platform_id": "platform_f",
+  "name": "HomeStyle Furniture",
+  "category": "furniture",
+  "products": [
+    {
+      "id": "prod_f_001",
+      "platform_id": "platform_f",
+      "name": "Ergonomic Office Chair",
+      "description": "High-back mesh chair with lumbar support and adjustable armrests",
+      "category": "furniture",
+      "price": 899900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["chair", "office", "ergonomic", "furniture", "seating"]
+    },
+    {
+      "id": "prod_f_002",
+      "platform_id": "platform_f",
+      "name": "Standing Desk Converter",
+      "description": "Height adjustable sit-stand desk riser with keyboard tray",
+      "category": "furniture",
+      "price": 1299900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["desk", "standing", "adjustable", "office", "furniture"]
+    },
+    {
+      "id": "prod_f_003",
+      "platform_id": "platform_f",
+      "name": "Bookshelf - 5 Tier Wooden",
+      "description": "Rustic solid wood bookshelf with ladder design for modern decor",
+      "category": "furniture",
+      "price": 749900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["bookshelf", "storage", "wood", "furniture", "decor"]
+    },
+    {
+      "id": "prod_f_004",
+      "platform_id": "platform_f",
+      "name": "Study Table with Drawer",
+      "description": "Compact engineered wood study table with storage drawer",
+      "category": "furniture",
+      "price": 549900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["table", "study", "desk", "furniture", "workspace"]
+    },
+    {
+      "id": "prod_f_005",
+      "platform_id": "platform_f",
+      "name": "Bean Bag Chair XL",
+      "description": "Premium filled bean bag with washable cover for living room",
+      "category": "furniture",
+      "price": 399900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["bean-bag", "chair", "seating", "furniture", "comfort"]
+    }
+  ]
+}

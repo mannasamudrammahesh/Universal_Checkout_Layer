@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal Checkout Layer - Agentic Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface-1: #111118;
+      --surface-2: #16161f;
+      --surface-3: #1c1c28;
+      --border: rgba(255,255,255,0.07);
+      --border-hover: rgba(255,255,255,0.14);
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-tertiary: #52525b;
+      --blue: #3b82f6;
+      --blue-dim: rgba(59,130,246,0.12);
+      --blue-border: rgba(59,130,246,0.25);
+      --green: #22c55e;
+      --green-dim: rgba(34,197,94,0.1);
+      --green-border: rgba(34,197,94,0.22);
+      --red: #ef4444;
+      --red-dim: rgba(239,68,68,0.1);
+      --red-border: rgba(239,68,68,0.22);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245,158,11,0.1);
+      --purple: #8b5cf6;
+      --purple-dim: rgba(139,92,246,0.1);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html { font-size: 18px; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Layout ────────────────────────────────── */
+    .app { display: flex; min-height: 100vh; }
+
+    /* ─── Sidebar ───────────────────────────────── */
+    .sidebar {
+      width: 220px;
+      min-width: 220px;
+      background: var(--surface-1);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 50;
+    }
+
+    .sidebar-brand {
+      padding: 1.25rem 1.25rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--text-tertiary);
+      margin-top: 2px;
+    }
+
+    .sidebar-nav { padding: 0.75rem 0.5rem; flex: 1; }
+
+    .nav-section-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      padding: 0.5rem 0.75rem 0.4rem;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      transition: all 0.15s;
+      font-family: inherit;
+      margin-bottom: 1px;
+    }
+
+    .nav-item:hover { background: var(--surface-3); color: var(--text-primary); }
+
+    .nav-item.active {
+      background: var(--blue-dim);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+    }
+
+    .nav-icon { width: 16px; text-align: center; font-size: 0.8rem; }
+
+    .sidebar-footer {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .status-dot {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      color: var(--text-tertiary);
+    }
+
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
+
+    /* ─── Main Content ──────────────────────────── */
+    .main { margin-left: 220px; flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+    .topbar {
+      background: var(--surface-1);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .page-title { font-size: 1rem; font-weight: 600; color: var(--text-primary); }
+    .page-sub { font-size: 0.78rem; color: var(--text-secondary); margin-top: 1px; }
+
+    .topbar-actions { display: flex; gap: 0.5rem; align-items: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-ghost { background: none; border-color: var(--border); color: var(--text-secondary); }
+    .btn-ghost:hover { border-color: var(--border-hover); color: var(--text-primary); background: var(--surface-3); }
+    .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-danger { background: var(--red-dim); color: var(--red); border-color: var(--red-border); }
+    .btn-danger:hover { background: rgba(239,68,68,0.18); }
+    .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.72rem; }
+
+    /* ─── Content Page ──────────────────────────── */
+    .page { padding: 1.5rem 1.75rem; display: none; }
+    .page.active { display: block; }
+
+    /* ─── Metric Cards ──────────────────────────── */
+    .metric-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+
+    .metric-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.25rem;
+      transition: border-color 0.15s;
+    }
+
+    .metric-card:hover { border-color: var(--border-hover); }
+
+    .metric-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-tertiary); margin-bottom: 0.5rem; }
+
+    .metric-value { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+    .metric-value.blue { color: var(--blue); }
+    .metric-value.green { color: var(--green); }
+    .metric-value.red { color: var(--red); }
+    .metric-value.purple { color: var(--purple); }
+
+    .metric-sub { font-size: 0.78rem; color: var(--text-tertiary); margin-top: 0.35rem; }
+
+    /* ─── Section Grid ──────────────────────────── */
+    .section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+
+    .card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.25rem;
+    }
+
+    .card-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ─── Split Bar ─────────────────────────────── */
+    .split-row { margin-bottom: 1rem; }
+
+    .split-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .split-label { color: var(--text-secondary); font-weight: 500; font-size: 0.82rem; }
+    .split-value { color: var(--text-primary); font-weight: 600; font-family: var(--font-mono); font-size: 0.78rem; }
+
+    .split-track { background: var(--surface-3); height: 5px; border-radius: 9999px; overflow: hidden; }
+    .split-fill { height: 100%; border-radius: 9999px; transition: width 0.4s ease; }
+    .split-fill.blue { background: var(--blue); }
+    .split-fill.purple { background: var(--purple); }
+
+    /* ─── Rejection Breakdown ───────────────────── */
+    .breakdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.75rem;
+    }
+    .breakdown-row:last-child { border-bottom: none; }
+    .breakdown-label { color: var(--text-secondary); font-size: 0.82rem; }
+    .breakdown-count { font-family: var(--font-mono); font-weight: 600; color: var(--red); background: var(--red-dim); padding: 0.15rem 0.55rem; border-radius: 4px; font-size: 0.78rem; }
+    .breakdown-count.zero { color: var(--text-tertiary); background: var(--surface-3); }
+
+    /* ─── Table ─────────────────────────────────── */
+    .table-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .table-header {
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .table-title { font-size: 0.85rem; font-weight: 600; }
+
+    .filter-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .filter-label { font-size: 0.78rem; color: var(--text-tertiary); }
+
+    select.filter-select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.35rem 0.6rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.72rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    select.filter-select:focus { outline: none; border-color: var(--blue-border); }
+
+    .table-scroll { overflow-x: auto; max-height: 380px; overflow-y: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-2);
+      color: var(--text-tertiary);
+      font-weight: 600;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.6rem 1.25rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 0.65rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--surface-2); }
+    tbody tr.row-rejected td { background: rgba(239,68,68,0.03); }
+    tbody tr.row-settled td { background: rgba(34,197,94,0.03); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .badge-approved { background: var(--green-dim); color: var(--green); }
+    .badge-rejected { background: var(--red-dim); color: var(--red); }
+    .badge-settled { background: var(--blue-dim); color: var(--blue); }
+    .badge-attempt { background: var(--surface-3); color: var(--text-tertiary); }
+    .badge-human { background: var(--blue-dim); color: var(--blue); }
+    .badge-agent { background: var(--purple-dim); color: var(--purple); }
+    .badge-active { background: var(--green-dim); color: var(--green); }
+    .badge-expired { background: var(--amber-dim); color: var(--amber); }
+    .badge-revoked { background: var(--red-dim); color: var(--red); }
+
+    .mono { font-family: var(--font-mono); font-size: 0.72rem; }
+    .text-primary-col { color: var(--text-primary); font-weight: 500; }
+
+    /* ─── Mandates Table ────────────────────────── */
+    .mandates-card { margin-top: 1rem; }
+
+    /* ─── Store Pages ───────────────────────────── */
+    .store-hero { margin-bottom: 1.5rem; }
+    .store-hero-title { font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+    .store-hero-sub { font-size: 0.78rem; color: var(--text-tertiary); margin-top: 0.25rem; }
+
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+
+    .product-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s;
+    }
+
+    .product-card:hover { border-color: var(--border-hover); }
+
+    .product-category {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-name { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text-primary); }
+    .product-desc { font-size: 0.83rem; color: var(--text-secondary); flex-grow: 1; margin-bottom: 1rem; line-height: 1.5; }
+
+    .product-tags { display: flex; gap: 0.3rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .tag { font-size: 0.72rem; color: var(--text-tertiary); background: var(--surface-3); padding: 0.15rem 0.45rem; border-radius: 3px; }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .product-price { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); font-family: var(--font-mono); }
+
+    /* ─── Agent Page ────────────────────────────── */
+    .agent-layout { display: grid; grid-template-columns: 280px 1fr; gap: 1rem; }
+
+    .panel-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .panel-card-header {
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .panel-card-body { padding: 1rem 1.1rem; }
+
+    .mandate-row { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.82rem; }
+    .mandate-row:last-child { border-bottom: none; }
+    .mandate-row-label { color: var(--text-tertiary); font-size: 0.8rem; }
+    .mandate-row-val { font-weight: 600; color: var(--text-primary); font-family: var(--font-mono); font-size: 0.8rem; }
+
+    .preset-section-title {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-tertiary);
+      margin: 1rem 0 0.5rem;
+    }
+
+    .preset-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.75rem;
+      margin-bottom: 0.4rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .preset-item:hover { border-color: var(--border-hover); background: var(--surface-3); }
+    .preset-item.active { border-color: var(--blue-border); background: var(--blue-dim); }
+
+    .preset-name { font-size: 0.83rem; font-weight: 600; color: var(--text-primary); display: block; }
+    .preset-desc { font-size: 0.76rem; color: var(--text-tertiary); display: block; margin-top: 1px; }
+
+    /* ─── Chat ──────────────────────────────────── */
+    .chat-wrapper {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      height: 600px;
+      max-height: 600px;
+    }
+
+    .chat-header {
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .chat-messages { 
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 1rem 1.1rem; 
+      display: flex; 
+      flex-direction: column; 
+      gap: 0.75rem;
+      min-height: 0;
+      max-height: 100%;
+    }
+
+    .msg {
+      max-width: 80%;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--blue);
+      color: #fff;
+      border-bottom-right-radius: 3px;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-bottom-left-radius: 3px;
+    }
+
+    .msg.bot.approved { border-color: var(--green-border); background: var(--green-dim); color: var(--text-primary); }
+    .msg.bot.blocked { border-color: var(--red-border); background: var(--red-dim); color: var(--text-primary); }
+
+    .pay-link {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+    }
+
+    .chat-chips {
+      padding: 0.6rem 1.1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      background: var(--surface-2);
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .chip {
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.3rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .chip:hover { border-color: var(--border-hover); color: var(--text-primary); }
+    .chip.danger:hover { border-color: var(--red-border); color: var(--red); }
+
+    .chat-input-row {
+      padding: 0.75rem 1.1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-family: inherit;
+    }
+
+    .chat-input:focus { outline: none; border-color: var(--blue-border); }
+    .chat-input::placeholder { color: var(--text-tertiary); }
+
+    /* ─── Modal ─────────────────────────────────── */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay.open { display: flex; }
+
+    .modal {
+      background: var(--surface-1);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .modal-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .modal-sub { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1.25rem; }
+    .modal-actions { display: flex; gap: 0.5rem; justify-content: flex-end; }
+
+    /* ─── Empty state ───────────────────────────── */
+    .empty { text-align: center; padding: 2rem; color: var(--text-tertiary); font-size: 0.78rem; }
+
+    /* ─── Scrollbar ─────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 9999px; }
+    
+    /* ─── Notification Animation ───────────────── */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ─── Sidebar ─────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-name">Universal Checkout</div>
+      <div class="brand-sub">Agentic Commerce Layer</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <button class="nav-item active" onclick="showPage('dashboard')" id="nav-dashboard">
+        <span class="nav-icon">◈</span> Dashboard
+      </button>
+
+      <div class="nav-section-label" style="margin-top:0.75rem">Agent</div>
+      <button class="nav-item" onclick="showPage('agent')" id="nav-agent">
+        <span class="nav-icon">◎</span> AI Commerce
+      </button>
+
+      <div class="nav-section-label" style="margin-top:0.75rem">Platforms</div>
+      <button class="nav-item" onclick="showPage('platform_a')" id="nav-platform_a">
+        <span class="nav-icon">📚</span> BookNest
+      </button>
+      <button class="nav-item" onclick="showPage('platform_b')" id="nav-platform_b">
+        <span class="nav-icon">🛒</span> FreshCart
+      </button>
+      <button class="nav-item" onclick="showPage('platform_c')" id="nav-platform_c">
+        <span class="nav-icon">💻</span> GadgetHub
+      </button>
+      <button class="nav-item" onclick="showPage('platform_d')" id="nav-platform_d">
+        <span class="nav-icon">❤️</span> MediCare Plus
+      </button>
+      <button class="nav-item" onclick="showPage('platform_e')" id="nav-platform_e">
+        <span class="nav-icon">💪</span> FitZone Pro
+      </button>
+      <button class="nav-item" onclick="showPage('platform_f')" id="nav-platform_f">
+        <span class="nav-icon">🪑</span> HomeStyle
+      </button>
+      <button class="nav-item" onclick="showPage('platform_g')" id="nav-platform_g">
+        <span class="nav-icon">🐕</span> PetCare
+      </button>
+      <button class="nav-item" onclick="showPage('platform_h')" id="nav-platform_h">
+        <span class="nav-icon">🌱</span> GreenThumb
+      </button>
+      <button class="nav-item" onclick="showPage('platform_i')" id="nav-platform_i">
+        <span class="nav-icon">🧸</span> ToyLand
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="status-dot"><span class="dot"></span> Server online · Port 3000</div>
+    </div>
+  </aside>
+
+  <!-- ─── Main ─────────────────────────────────────────────── -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div>
+        <div class="page-title" id="topbar-title">Dashboard</div>
+        <div class="page-sub" id="topbar-sub">Live transaction observability</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" onclick="refreshAll()">↺ Refresh</button>
+      </div>
+    </div>
+
+    <!-- ─── DASHBOARD PAGE ──────────────────────── -->
+    <div class="page active" id="page-dashboard">
+      <!-- Metric row -->
+      <div class="metric-row">
+        <div class="metric-card">
+          <div class="metric-label">Total Attempts</div>
+          <div class="metric-value blue" id="m-attempts">0</div>
+          <div class="metric-sub" id="m-attempts-sub">Across all platforms</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Approved</div>
+          <div class="metric-value green" id="m-approved">0</div>
+          <div class="metric-sub">Mandate-verified</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Rejected</div>
+          <div class="metric-value red" id="m-rejected">0</div>
+          <div class="metric-sub">Policy enforced</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Settled Volume</div>
+          <div class="metric-value purple" id="m-revenue">₹0.00</div>
+          <div class="metric-sub" id="m-settled-sub">0 transactions</div>
+        </div>
+      </div>
+
+      <!-- Split + Breakdown -->
+      <div class="section-grid">
+        <div class="card">
+          <div class="card-title">Buyer Split</div>
+          <div class="split-row">
+            <div class="split-header">
+              <span class="split-label">Human buyers</span>
+              <span class="split-value" id="split-human-val">0 txns · ₹0.00</span>
+            </div>
+            <div class="split-track"><div class="split-fill blue" id="split-human-bar" style="width:50%"></div></div>
+          </div>
+          <div class="split-row">
+            <div class="split-header">
+              <span class="split-label">AI agent buyers</span>
+              <span class="split-value" id="split-agent-val">0 txns · ₹0.00</span>
+            </div>
+            <div class="split-track"><div class="split-fill purple" id="split-agent-bar" style="width:50%"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Policy Rejection Reasons</div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Platform disallowed</span>
+            <span class="breakdown-count zero" id="rej-platform">0</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Budget exceeded</span>
+            <span class="breakdown-count zero" id="rej-budget">0</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Category disallowed</span>
+            <span class="breakdown-count zero" id="rej-category">0</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Expired / revoked mandate</span>
+            <span class="breakdown-count zero" id="rej-expired">0</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Gateway error</span>
+            <span class="breakdown-count zero" id="rej-gateway">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandates -->
+      <div class="table-card mandates-card" style="margin-bottom:1rem">
+        <div class="table-header">
+          <span class="table-title">Active Mandates</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Agent</th>
+                <th>Limit</th>
+                <th>Category</th>
+                <th>Platform</th>
+                <th>Expires</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="mandates-tbody"><tr><td colspan="8" class="empty">No mandates yet</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Audit table -->
+      <div class="table-card">
+        <div class="table-header">
+          <span class="table-title">Audit Trail</span>
+          <div class="filter-row">
+            <span class="filter-label">Filter:</span>
+            <select class="filter-select" id="filter-platform" onchange="loadAudit()">
+              <option value="all">All platforms</option>
+              <option value="platform_a">BookNest</option>
+              <option value="platform_b">FreshCart</option>
+              <option value="platform_c">GadgetHub</option>
+            </select>
+            <select class="filter-select" id="filter-buyer" onchange="loadAudit()">
+              <option value="all">All buyers</option>
+              <option value="human">Human</option>
+              <option value="agent">Agent</option>
+            </select>
+            <select class="filter-select" id="filter-action" onchange="loadAudit()">
+              <option value="all">All actions</option>
+              <option value="checkout_approved">Approved</option>
+              <option value="checkout_rejected">Rejected</option>
+              <option value="payment_settled">Settled</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Buyer</th>
+                <th>Action</th>
+                <th>Platform</th>
+                <th>Product</th>
+                <th>Amount</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody"><tr><td colspan="7" class="empty">No transactions yet</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── STORE PAGES ─────────────────────────── -->
+    <div class="page" id="page-store">
+      <div class="store-hero">
+        <div class="store-hero-title" id="store-title">Store</div>
+        <div class="store-hero-sub" id="store-sub">Browse products and buy as a human buyer</div>
+      </div>
+      <div class="products-grid" id="products-grid">
+        <div class="empty">Loading products…</div>
+      </div>
+    </div>
+
+    <!-- ─── AGENT PAGE ──────────────────────────── -->
+    <div class="page" id="page-agent">
+      <div class="agent-layout">
+        <!-- Left: Mandate config -->
+        <div>
+          <div class="panel-card">
+            <div class="panel-card-header">Active Mandate</div>
+            <div class="panel-card-body">
+              <div class="mandate-row"><span class="mandate-row-label">Status</span><span class="mandate-row-val" id="a-status" style="color:var(--green)">ACTIVE</span></div>
+              <div class="mandate-row"><span class="mandate-row-label">Limit</span><span class="mandate-row-val" id="a-limit">—</span></div>
+              <div class="mandate-row"><span class="mandate-row-label">Platform</span><span class="mandate-row-val" id="a-platform">—</span></div>
+              <div class="mandate-row"><span class="mandate-row-label">Category</span><span class="mandate-row-val" id="a-category">—</span></div>
+              <div class="mandate-row"><span class="mandate-row-label">ID</span><span class="mandate-row-val" id="a-id" style="font-size:0.65rem">—</span></div>
+
+              <div class="preset-section-title">Switch mandate</div>
+              <button class="preset-item active" onclick="setMandate('fresh500')">
+                <span class="preset-name">FreshCart · ₹500 limit</span>
+                <span class="preset-desc">Groceries only — rejection demo preset</span>
+              </button>
+              <button class="preset-item" onclick="setMandate('book1000')">
+                <span class="preset-name">BookNest · ₹1,000 limit</span>
+                <span class="preset-desc">Books only on BookNest</span>
+              </button>
+              <button class="preset-item" onclick="setMandate('gadget10k')">
+                <span class="preset-name">GadgetHub · ₹10,000 limit</span>
+                <span class="preset-desc">Electronics on GadgetHub</span>
+              </button>
+              <button class="preset-item" onclick="setMandate('universal5k')">
+                <span class="preset-name">Universal · ₹5,000 limit</span>
+                <span class="preset-desc">No platform or category restrictions</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Chat -->
+        <div class="chat-wrapper">
+          <div class="chat-header">
+            <span style="color:var(--purple)">◎</span> AI Purchasing Agent
+            <span style="font-size:0.68rem;color:var(--text-tertiary);margin-left:auto">All purchases bounded by active mandate</span>
+            <button class="btn btn-sm" onclick="clearChat()" style="margin-left:8px;padding:4px 12px;font-size:0.75rem">Clear Chat</button>
+          </div>
+          <div class="chat-messages" id="chat-messages">
+            <div class="msg bot">
+              Hello. I'm your autonomous purchasing agent. I can shop across <strong>BookNest</strong>, <strong>FreshCart</strong>, <strong>GadgetHub</strong>, <strong>MediCare Plus</strong>, <strong>FitZone Pro</strong>, <strong>HomeStyle</strong>, <strong>PetCare Haven</strong>, <strong>GreenThumb Nursery</strong>, and <strong>ToyLand Express</strong> on your behalf — every action is strictly bounded by your active mandate and fully audited.
+            </div>
+          </div>
+          <div class="chat-chips">
+            <button class="chip" onclick="sendPrompt('Buy a chemistry textbook from BookNest under ₹500')">Chemistry textbook &lt;₹500</button>
+            <button class="chip" onclick="sendPrompt('Get milk and bread from FreshCart')">Milk &amp; bread</button>
+            <button class="chip" onclick="sendPrompt('Buy a wireless charger from GadgetHub under ₹1000')">Wireless charger &lt;₹1000</button>
+            <button class="chip" onclick="sendPrompt('Buy me a snake plant')">🌱 Snake plant</button>
+            <button class="chip" onclick="sendPrompt('Get dog food')">🐕 Dog food</button>
+            <button class="chip" onclick="sendPrompt('Buy yoga mat')">💪 Yoga mat</button>
+            <button class="chip danger" onclick="sendPrompt('Buy wireless headphones from GadgetHub')">⛔ Wrong platform demo</button>
+            <button class="chip danger" onclick="sendPrompt('Buy basmati rice from FreshCart')">⛔ Over budget demo</button>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chat-input" class="chat-input" placeholder="e.g. Buy me Atomic Habits from BookNest…" onkeydown="if(event.key==='Enter')sendUserPrompt()">
+            <button class="btn btn-primary" onclick="sendUserPrompt()">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout modal -->
+<div class="overlay" id="checkout-overlay">
+  <div class="modal">
+    <div class="modal-title" id="modal-product">Product</div>
+    <div class="modal-sub" id="modal-detail">Amount · Order ID</div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="modal-pay-btn">Open Payment</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// ── State ─────────────────────────────────────────────
+let mandateId = null;
+const PLATFORM_NAMES = { 
+  platform_a: 'BookNest', 
+  platform_b: 'FreshCart', 
+  platform_c: 'GadgetHub',
+  platform_d: 'MediCare Plus',
+  platform_e: 'FitZone Pro',
+  platform_f: 'HomeStyle Furniture',
+  platform_g: 'PetCare Haven',
+  platform_h: 'GreenThumb Nursery',
+  platform_i: 'ToyLand Express'
+};
+const STORE_META = {
+  platform_a: { label: 'BookNest', sub: 'Technical & architecture books' },
+  platform_b: { label: 'FreshCart', sub: 'Farm fresh organic groceries' },
+  platform_c: { label: 'GadgetHub', sub: 'High performance electronics & peripherals' },
+  platform_d: { label: 'MediCare Plus', sub: 'Healthcare & medical supplies' },
+  platform_e: { label: 'FitZone Pro', sub: 'Fitness equipment & wellness' },
+  platform_f: { label: 'HomeStyle Furniture', sub: 'Office & home furniture' },
+  platform_g: { label: 'PetCare Haven', sub: 'Pet supplies & animal care' },
+  platform_h: { label: 'GreenThumb Nursery', sub: 'Plants & gardening supplies' },
+  platform_i: { label: 'ToyLand Express', sub: 'Toys & educational games' }
+};
+const PRESETS = {
+  fresh500:    { max_amount: 50000,   category_restriction: 'groceries',    platform_restriction: 'platform_b', expires_in_hours: 24, label: '₹500.00', plat: 'FreshCart', cat: 'groceries' },
+  book1000:    { max_amount: 100000,  category_restriction: 'books',        platform_restriction: 'platform_a', expires_in_hours: 24, label: '₹1,000.00', plat: 'BookNest', cat: 'books' },
+  gadget10k:   { max_amount: 1000000, category_restriction: 'electronics',  platform_restriction: 'platform_c', expires_in_hours: 24, label: '₹10,000.00', plat: 'GadgetHub', cat: 'electronics' },
+  universal5k: { max_amount: 500000,  category_restriction: null,           platform_restriction: null,         expires_in_hours: 24, label: '₹5,000.00', plat: 'Any platform', cat: 'Any category' },
+};
+
+// ── Navigation ────────────────────────────────────────
+const PAGE_META = {
+  dashboard: { title: 'Dashboard', sub: 'Live transaction observability' },
+  agent:     { title: 'AI Commerce', sub: 'Autonomous agent purchasing interface' },
+  platform_a: { title: 'BookNest', sub: 'Platform A · Books' },
+  platform_b: { title: 'FreshCart', sub: 'Platform B · Groceries' },
+  platform_c: { title: 'GadgetHub', sub: 'Platform C · Electronics' },
+  platform_d: { title: 'MediCare Plus', sub: 'Platform D · Healthcare' },
+  platform_e: { title: 'FitZone Pro', sub: 'Platform E · Fitness' },
+  platform_f: { title: 'HomeStyle Furniture', sub: 'Platform F · Furniture' },
+  platform_g: { title: 'PetCare Haven', sub: 'Platform G · Pets' },
+  platform_h: { title: 'GreenThumb Nursery', sub: 'Platform H · Plants' },
+  platform_i: { title: 'ToyLand Express', sub: 'Platform I · Toys' },
+};
+
+function showPage(key) {
+  // hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  if (key === 'dashboard') {
+    document.getElementById('page-dashboard').classList.add('active');
+  } else if (key === 'agent') {
+    document.getElementById('page-agent').classList.add('active');
+  } else {
+    document.getElementById('page-store').classList.add('active');
+    loadStore(key);
+  }
+
+  const navEl = document.getElementById('nav-' + key);
+  if (navEl) navEl.classList.add('active');
+
+  const meta = PAGE_META[key] || {};
+  document.getElementById('topbar-title').textContent = meta.title || key;
+  document.getElementById('topbar-sub').textContent = meta.sub || '';
+}
+
+// ── Init ──────────────────────────────────────────────
+async function init() {
+  // Check if user returned from successful payment
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('payment_success') === 'true') {
+    // Show success message
+    alert('✅ Payment successful! Your order has been placed.');
+    // Clean URL
+    window.history.replaceState({}, document.title, '/');
+    // Show dashboard
+    showPage('dashboard');
+  }
+  
+  await setMandate('fresh500');
+  refreshAll();
+  setInterval(refreshAll, 4000);
+}
+
+function refreshAll() {
+  loadStats();
+  loadAudit();
+}
+
+// ── Dashboard Stats ───────────────────────────────────
+async function loadStats() {
+  try {
+    const data = await api('/dashboard/stats');
+    const s = data.summary; const sp = data.split; const rb = data.rejectionBreakdown;
+
+    setText('m-attempts', s.total_attempts);
+    setText('m-approved', s.total_approved);
+    setText('m-rejected', s.total_rejected);
+    setText('m-revenue', s.total_revenue_rupees);
+    setText('m-settled-sub', s.total_settled_txns + ' settled');
+
+    const total = Math.max(1, sp.human.txns + sp.agent.txns);
+    setText('split-human-val', sp.human.txns + ' txns · ' + sp.human.revenue_rupees);
+    setText('split-agent-val', sp.agent.txns + ' txns · ' + sp.agent.revenue_rupees);
+    document.getElementById('split-human-bar').style.width = (sp.human.txns / total * 100) + '%';
+    document.getElementById('split-agent-bar').style.width = (sp.agent.txns / total * 100) + '%';
+
+    setCount('rej-platform', rb.platform_mismatch);
+    setCount('rej-budget', rb.budget_exceeded);
+    setCount('rej-category', rb.category_mismatch);
+    setCount('rej-expired', rb.expired_revoked);
+    setCount('rej-gateway', rb.gateway_error || 0);
+
+    // Mandates
+    const mb = document.getElementById('mandates-tbody');
+    if (!data.mandates || data.mandates.length === 0) {
+      mb.innerHTML = '<tr><td colspan="8" class="empty">No mandates created yet</td></tr>';
+    } else {
+      mb.innerHTML = data.mandates.map(m => `
+        <tr>
+          <td class="mono">${m.id.substring(0,8)}…</td>
+          <td class="text-primary-col">${m.agent_id}</td>
+          <td class="mono" style="color:var(--text-primary)">${m.max_amount_rupees}</td>
+          <td>${m.category_restriction}</td>
+          <td>${m.platform_restriction}</td>
+          <td class="mono" style="font-size:0.68rem">${new Date(m.expires_at).toLocaleDateString()}</td>
+          <td><span class="badge badge-${m.status}">${m.status}</span></td>
+          <td>${m.status==='active' ? `<button class="btn btn-danger btn-sm" onclick="revoke('${m.id}')">Revoke</button>` : '—'}</td>
+        </tr>`).join('');
+    }
+  } catch(e) { console.error('Stats error', e); }
+}
+
+function setCount(id, n) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = n;
+  el.className = 'breakdown-count' + (n > 0 ? '' : ' zero');
+}
+
+// ── Audit Log ─────────────────────────────────────────
+async function loadAudit() {
+  const platform = document.getElementById('filter-platform').value;
+  const buyer = document.getElementById('filter-buyer').value;
+  const action = document.getElementById('filter-action').value;
+  try {
+    const data = await api(`/audit?limit=50&platform=${platform}&buyer_type=${buyer}&action=${action}`);
+    const tb = document.getElementById('audit-tbody');
+    if (!data.logs || data.logs.length === 0) {
+      tb.innerHTML = '<tr><td colspan="7" class="empty">No records match the current filters</td></tr>';
+      return;
+    }
+    tb.innerHTML = data.logs.map(l => {
+      const isRej = l.action === 'checkout_rejected';
+      const isSett = l.action === 'payment_settled';
+      const pName = PLATFORM_NAMES[l.platform_id] || l.platform_id || '—';
+      const t = new Date(l.timestamp).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+      const actionBadge = {
+        checkout_approved: '<span class="badge badge-approved">approved</span>',
+        checkout_rejected: '<span class="badge badge-rejected">rejected</span>',
+        payment_settled:   '<span class="badge badge-settled">settled</span>',
+        checkout_attempt:  '<span class="badge badge-attempt">attempt</span>',
+      }[l.action] || `<span class="badge badge-attempt">${l.action}</span>`;
+      const buyerBadge = l.buyer_type === 'agent'
+        ? '<span class="badge badge-agent">agent</span>'
+        : '<span class="badge badge-human">human</span>';
+      return `<tr class="${isRej?'row-rejected':isSett?'row-settled':''}">
+        <td class="mono" style="font-size:0.68rem">${t}</td>
+        <td>${buyerBadge}</td>
+        <td>${actionBadge}</td>
+        <td>${pName}</td>
+        <td style="color:var(--text-primary)">${l.product_name || '—'}</td>
+        <td class="mono">${l.amount_rupees || '—'}</td>
+        <td style="font-size:0.7rem;color:${isRej?'var(--red)':'var(--text-tertiary)'};max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${l.reason||''}">${l.reason||'—'}</td>
+      </tr>`;
+    }).join('');
+  } catch(e) { console.error('Audit error', e); }
+}
+
+// ── Mandate Management ────────────────────────────────
+async function setMandate(key) {
+  document.querySelectorAll('.preset-item').forEach(b => b.classList.remove('active'));
+  const activeBtn = document.querySelector(`.preset-item[onclick="setMandate('${key}')"]`);
+  if (activeBtn) activeBtn.classList.add('active');
+
+  const p = PRESETS[key];
+  try {
+    const data = await api('/mandates', 'POST', { user_id: 'user_alice', agent_id: 'agent_shopping_bot_v1', ...p });
+    if (data.mandate) {
+      mandateId = data.mandate.id;
+      setText('a-limit', p.label);
+      setText('a-platform', p.plat);
+      setText('a-category', p.cat);
+      setText('a-id', mandateId.substring(0,13) + '…');
+    }
+  } catch(e) { console.error('Mandate error', e); }
+}
+
+async function revoke(id) {
+  if (!confirm('Revoke this mandate?')) return;
+  try { await api('/mandates/' + id, 'DELETE'); refreshAll(); }
+  catch(e) { alert('Failed: ' + e.message); }
+}
+
+// ── Store ─────────────────────────────────────────────
+async function loadStore(platformId) {
+  const meta = STORE_META[platformId] || {};
+  setText('store-title', meta.label || platformId);
+  setText('store-sub', meta.sub || '');
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = '<div class="empty">Loading…</div>';
+  try {
+    const data = await api('/catalog/' + platformId);
+    grid.innerHTML = data.products.map(p => `
+      <div class="product-card">
+        <div class="product-category">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.description}</div>
+        <div class="product-tags">${(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <div class="product-footer">
+          <span class="product-price">₹${p.price_rupees}</span>
+          <button class="btn btn-primary btn-sm" onclick="humanBuy('${p.platform_id}','${p.id}','${p.name.replace(/'/g,"\\'")}','${p.price_rupees}')">Buy now</button>
+        </div>
+      </div>`).join('');
+  } catch(e) { grid.innerHTML = `<div class="empty">Error: ${e.message}</div>`; }
+}
+
+async function humanBuy(platform_id, product_id, name, price) {
+  try {
+    const data = await api('/checkout', 'POST', {
+      buyer_type: 'human', user_id: 'user_human',
+      platform_id, product_id, quantity: 1,
+      customer: { name: 'Human Buyer', email: 'human@demo.com' }
+    });
+    if (data.payment_link) {
+      setText('modal-product', name);
+      setText('modal-detail', '₹' + price + ' · ' + data.razorpay_order_id);
+      const paymentLink = data.payment_link;
+      const orderId = data.razorpay_order_id;
+      
+      document.getElementById('modal-pay-btn').onclick = () => {
+        // Open payment in new window
+        const paymentWindow = window.open(paymentLink, '_blank', 'width=800,height=600');
+        
+        // Close modal immediately
+        closeModal();
+        
+        // Go to dashboard
+        showPage('dashboard');
+        
+        // Show instructions
+        alert('💳 Payment window opened!\n\n✅ Complete your payment in the new window\n✅ This page will auto-refresh to show your order\n\nYou can also click "Refresh" button anytime.');
+        
+        // Start checking for payment completion every 5 seconds
+        const checkPayment = setInterval(() => {
+          // Check if payment window is closed
+          if (paymentWindow && paymentWindow.closed) {
+            clearInterval(checkPayment);
+            // Refresh dashboard data
+            refreshAll();
+            // Show success notification
+            const notification = document.createElement('div');
+            notification.style.cssText = 'position:fixed;top:20px;right:20px;background:#22c55e;color:white;padding:15px 25px;border-radius:10px;font-weight:600;z-index:1000;box-shadow:0 4px 12px rgba(0,0,0,0.3);animation:slideIn 0.3s ease-out;';
+            notification.innerHTML = '✅ Checking payment status...';
+            document.body.appendChild(notification);
+            
+            // Auto-refresh one more time after 3 seconds
+            setTimeout(() => {
+              refreshAll();
+              notification.innerHTML = '✅ Payment complete! Order updated.';
+              setTimeout(() => notification.remove(), 3000);
+            }, 3000);
+          }
+        }, 1000);
+        
+        // Stop checking after 5 minutes
+        setTimeout(() => clearInterval(checkPayment), 300000);
+      };
+      document.getElementById('checkout-overlay').classList.add('open');
+      refreshAll();
+    } else {
+      alert('Checkout failed: ' + (data.error?.message || JSON.stringify(data)));
+    }
+  } catch(e) { alert('Error: ' + e.message); }
+}
+
+function closeModal() { document.getElementById('checkout-overlay').classList.remove('open'); }
+
+// ── Agent Chat ────────────────────────────────────────
+function sendPrompt(text) {
+  document.getElementById('chat-input').value = text;
+  sendUserPrompt();
+}
+
+function clearChat() {
+  const box = document.getElementById('chat-messages');
+  box.innerHTML = '<div class="msg bot">Hello. I\'m your autonomous purchasing agent. I can shop across <strong>BookNest</strong>, <strong>FreshCart</strong>, <strong>GadgetHub</strong>, <strong>MediCare Plus</strong>, <strong>FitZone Pro</strong>, <strong>HomeStyle</strong>, <strong>PetCare Haven</strong>, <strong>GreenThumb Nursery</strong>, and <strong>ToyLand Express</strong> on your behalf — every action is strictly bounded by your active mandate and fully audited.</div>';
+}
+
+async function sendUserPrompt() {
+  const inp = document.getElementById('chat-input');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  appendMsg(text, 'user');
+  try {
+    const data = await api('/agent/purchase', 'POST', {
+      prompt: text, mandate_id: mandateId, user_id: 'user_alice'
+    });
+    let html = data.response || '';
+    if (data.approved && data.payment_link) {
+      html += `<br><a href="${data.payment_link}" target="_blank" class="pay-link">Open payment · ${data.amount_rupees}</a>`;
+    }
+    appendMsg(html, 'bot', data.approved ? 'approved' : (data.status === 'blocked_by_mandate' ? 'blocked' : ''));
+    refreshAll();
+  } catch(e) {
+    appendMsg('Error: ' + e.message, 'bot', 'blocked');
+  }
+}
+
+function appendMsg(html, type, cls = '') {
+  const box = document.getElementById('chat-messages');
+  const d = document.createElement('div');
+  d.className = 'msg ' + type + (cls ? ' ' + cls : '');
+  d.innerHTML = html;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+// ── Utility ───────────────────────────────────────────
+async function api(path, method = 'GET', body) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (body) opts.body = JSON.stringify(body);
+  const r = await fetch(path, opts);
+  return r.json();
+}
+
+function setText(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "platform_id": "platform_h",
+  "name": "GreenThumb Nursery",
+  "category": "plants",
+  "products": [
+    {
+      "id": "prod_h_001",
+      "platform_id": "platform_h",
+      "name": "Money Plant with Pot",
+      "description": "Air-purifying indoor money plant in decorative ceramic pot",
+      "category": "plants",
+      "price": 39900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["money-plant", "indoor", "plant", "air-purifying", "decor"]
+    },
+    {
+      "id": "prod_h_002",
+      "platform_id": "platform_h",
+      "name": "Snake Plant (Sansevieria)",
+      "description": "Low-maintenance NASA recommended air-purifying plant",
+      "category": "plants",
+      "price": 49900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["snake-plant", "indoor", "air-purifying", "low-maintenance", "plant"]
+    },
+    {
+      "id": "prod_h_003",
+      "platform_id": "platform_h",
+      "name": "Succulent Garden Kit",
+      "description": "5 assorted succulents with planting soil and decorative stones",
+      "category": "plants",
+      "price": 79900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["succulent", "kit", "garden", "plant", "indoor"]
+    },
+    {
+      "id": "prod_h_004",
+      "platform_id": "platform_h",
+      "name": "Organic Fertilizer (1kg)",
+      "description": "All-purpose organic compost for indoor and outdoor plants",
+      "category": "plants",
+      "price": 29900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["fertilizer", "organic", "compost", "plant", "gardening"]
+    },
+    {
+      "id": "prod_h_005",
+      "platform_id": "platform_h",
+      "name": "Self-Watering Planters (Set of 3)",
+      "description": "Automatic watering pots with water level indicator",
+      "category": "plants",
+      "price": 99900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["planter", "self-watering", "pot", "plant", "gardening"]
+    }
+  ]
+}

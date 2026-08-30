@@ -1,0 +1,62 @@
+{
+  "platform_id": "platform_e",
+  "name": "FitZone Pro",
+  "category": "fitness",
+  "products": [
+    {
+      "id": "prod_e_001",
+      "platform_id": "platform_e",
+      "name": "Yoga Mat (6mm Premium)",
+      "description": "Non-slip eco-friendly TPE yoga mat with carrying strap",
+      "category": "fitness",
+      "price": 89900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["yoga", "mat", "exercise", "fitness", "workout"]
+    },
+    {
+      "id": "prod_e_002",
+      "platform_id": "platform_e",
+      "name": "Resistance Bands Set (5 levels)",
+      "description": "Professional resistance bands for strength training and rehabilitation",
+      "category": "fitness",
+      "price": 69900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["resistance", "bands", "strength", "training", "workout"]
+    },
+    {
+      "id": "prod_e_003",
+      "platform_id": "platform_e",
+      "name": "Adjustable Dumbbells (20kg pair)",
+      "description": "Space-saving adjustable dumbbells with quick weight change system",
+      "category": "fitness",
+      "price": 499900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["dumbbells", "weights", "strength", "gym", "workout"]
+    },
+    {
+      "id": "prod_e_004",
+      "platform_id": "platform_e",
+      "name": "Smart Fitness Tracker Watch",
+      "description": "Heart rate, sleep, steps, and workout tracking with mobile app sync",
+      "category": "fitness",
+      "price": 279900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["tracker", "smartwatch", "fitness", "health", "monitor"]
+    },
+    {
+      "id": "prod_e_005",
+      "platform_id": "platform_e",
+      "name": "Protein Shaker Bottle",
+      "description": "BPA-free 700ml shaker with mixing ball and measurement markings",
+      "category": "fitness",
+      "price": 29900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["shaker", "bottle", "protein", "fitness", "accessories"]
+    }
+  ]
+}

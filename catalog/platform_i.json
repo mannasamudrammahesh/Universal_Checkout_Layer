@@ -1,0 +1,62 @@
+{
+  "platform_id": "platform_i",
+  "name": "ToyLand Express",
+  "category": "toys",
+  "products": [
+    {
+      "id": "prod_i_001",
+      "platform_id": "platform_i",
+      "name": "STEM Building Blocks Set",
+      "description": "Educational 500-piece construction set for kids ages 6+",
+      "category": "toys",
+      "price": 149900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["blocks", "stem", "educational", "toy", "kids"]
+    },
+    {
+      "id": "prod_i_002",
+      "platform_id": "platform_i",
+      "name": "Remote Control Car",
+      "description": "High-speed RC car with rechargeable battery and 2.4GHz remote",
+      "category": "toys",
+      "price": 199900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["rc-car", "remote", "toy", "kids", "vehicle"]
+    },
+    {
+      "id": "prod_i_003",
+      "platform_id": "platform_i",
+      "name": "Board Game - Strategy Quest",
+      "description": "Family board game for 2-6 players with adventure theme",
+      "category": "toys",
+      "price": 89900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["board-game", "game", "family", "toy", "strategy"]
+    },
+    {
+      "id": "prod_i_004",
+      "platform_id": "platform_i",
+      "name": "Art & Craft Supplies Kit",
+      "description": "Complete art set with colors, brushes, canvas, and accessories",
+      "category": "toys",
+      "price": 119900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["art", "craft", "creative", "toy", "kids"]
+    },
+    {
+      "id": "prod_i_005",
+      "platform_id": "platform_i",
+      "name": "Puzzle - World Map (1000 pieces)",
+      "description": "Educational jigsaw puzzle with detailed world geography",
+      "category": "toys",
+      "price": 69900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["puzzle", "jigsaw", "educational", "toy", "geography"]
+    }
+  ]
+}

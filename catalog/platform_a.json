@@ -1,0 +1,95 @@
+{
+  "platform_id": "platform_a",
+  "name": "BookNest",
+  "category": "books",
+  "products": [
+    {
+      "id": "prod_a_001",
+      "platform_id": "platform_a",
+      "name": "Atomic Habits",
+      "description": "By James Clear — An easy & proven way to build good habits & break bad ones",
+      "category": "books",
+      "price": 49900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["self-help", "habits", "productivity", "psychology"]
+    },
+    {
+      "id": "prod_a_002",
+      "platform_id": "platform_a",
+      "name": "The Psychology of Money",
+      "description": "By Morgan Housel — Timeless lessons on wealth, greed, and happiness",
+      "category": "books",
+      "price": 39900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["finance", "psychology", "investing", "money", "bestseller"]
+    },
+    {
+      "id": "prod_a_003",
+      "platform_id": "platform_a",
+      "name": "Designing Data-Intensive Applications",
+      "description": "By Martin Kleppmann — the definitive guide to distributed data architectures",
+      "category": "books",
+      "price": 399900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["engineering", "distributed-systems", "databases", "architecture"]
+    },
+    {
+      "id": "prod_a_004",
+      "platform_id": "platform_a",
+      "name": "The Pragmatic Programmer",
+      "description": "20th Anniversary Edition — modern journey to mastery",
+      "category": "books",
+      "price": 349900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["engineering", "programming", "best-practices", "career"]
+    },
+    {
+      "id": "prod_a_005",
+      "platform_id": "platform_a",
+      "name": "Clean Code: A Handbook of Agile Craftsmanship",
+      "description": "By Robert C. Martin — Essential guide to writing clean, maintainable software",
+      "category": "books",
+      "price": 289900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["software", "clean-code", "craftsmanship", "refactoring"]
+    },
+    {
+      "id": "prod_a_006",
+      "platform_id": "platform_a",
+      "name": "Sapiens: A Brief History of Humankind",
+      "description": "By Yuval Noah Harari — From animals to gods, the epic journey of humanity",
+      "category": "books",
+      "price": 59900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["history", "anthropology", "science", "bestseller", "non-fiction"]
+    },
+    {
+      "id": "prod_a_007",
+      "platform_id": "platform_a",
+      "name": "Thinking, Fast and Slow",
+      "description": "By Daniel Kahneman — Nobel Prize winner reveals the two systems that drive thinking",
+      "category": "books",
+      "price": 69900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["psychology", "decision-making", "cognitive-science", "bestseller"]
+    },
+    {
+      "id": "prod_a_008",
+      "platform_id": "platform_a",
+      "name": "Rich Dad Poor Dad",
+      "description": "By Robert Kiyosaki — What the rich teach their kids about money",
+      "category": "books",
+      "price": 35900,
+      "currency": "INR",
+      "in_stock": true,
+      "tags": ["finance", "investing", "wealth", "business", "classic"]
+    }
+  ]
+}
