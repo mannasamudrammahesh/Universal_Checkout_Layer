@@ -87,8 +87,8 @@ npm install
 Copy `.env.example` to `.env` and insert your Razorpay Test API keys:
 ```ini
 # .env
-RAZORPAY_KEY_ID=rzp_test_TVyoY4PeH9t6NB
-RAZORPAY_KEY_SECRET=j7kpsdb4X3Kl1HGWkHM8Hfv0
+RAZORPAY_KEY_ID=your_RAZORPAY_KEY_ID
+RAZORPAY_KEY_SECRET=your_RAZORPAY_KEY_SECRET
 RAZORPAY_WEBHOOK_SECRET=your_webhook_secret_here
 PORT=3000
 NODE_ENV=development
